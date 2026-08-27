@@ -126,7 +126,7 @@ var store_data: Array = [
 	},
 	{
 		"icon_path": "res://assets/9.png",
-		"heading_1": "Молот грома",
+		"heading_1": "Мэлстройность",
 		"type": "click", "bonus": 10000,
 		"base_price": 5000000, "price_mult": 1.65, "max_level": 20,
 	},

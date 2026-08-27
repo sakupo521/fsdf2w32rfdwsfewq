@@ -16,7 +16,15 @@ signal click_indicator(amount)
 
 var _popup_tween: Tween
 
+var is_ad_open = false
+
 func _ready() -> void:
+	YandexSDK.init_game()
+	YandexSDK.show_interstitial_ad()
+	
+	YandexSDK.connect("interstitial_ad", fs_ad_res)
+	YandexSDK.connect("rewarded_ad", rew_ad_res_money)
+	
 	GameState.money_changed.connect(_on_game_money_changed)
 	GameState.click_indicator.connect(_on_game_click_indicator)
 	GameState.upgrades_changed.connect(_on_upgrades_changed)
@@ -130,11 +138,23 @@ func _show_offline_popup() -> void:
 
 
 func _on_button_pressed() -> void:
-	GameState.double_money()
+	YandexSDK.show_rewarded_ad()
 
+func fs_ad_res(result:String) -> void:
+	if result == "opened":
+		AudioServer.set_bus_mute(0, true)
+		is_ad_open = true
+	elif result == "closed" or result == "error":
+		is_ad_open = false
 
-func _on_xp_btn_pressed() -> void:
-	GameState.reset_save()
+func rew_ad_res_money(result:String) -> void:
+	if result == "opened":
+		AudioServer.set_bus_mute(0, true)
+		is_ad_open = true
+	elif result == "closed" or result == "error":
+		is_ad_open = false
+	elif result == "rewarded":
+		GameState.double_money()
 
 
 func _on_info_btn_pressed() -> void:
@@ -143,3 +163,11 @@ func _on_info_btn_pressed() -> void:
 
 func _on_settings_btn_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/settings.tscn")
+	
+func _notification(what: int) -> void:
+	if not is_ad_open:
+		match what:
+			NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+				AudioServer.set_bus_mute(0, true)
+			NOTIFICATION_WM_WINDOW_FOCUS_IN:
+				AudioServer.set_bus_mute(0, false)
