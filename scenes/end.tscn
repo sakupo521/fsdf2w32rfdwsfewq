@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://cxhwdq1pjlhf6"]
+
+[ext_resource type="Script" uid="uid://dlwwfy7ffn6ce" path="res://scripts/resetGame.gd" id="1_3d26k"]
+[ext_resource type="FontFile" uid="uid://c0737iyc5yc00" path="res://assets/PressStart2P-Regular.ttf" id="2_p7m4f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wjkmi"]
+bg_color = Color(0.0885599, 0.08855992, 0.08855986, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bvfni"]
+bg_color = Color(0.18000469, 0.18000486, 0.18000537, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s4tl2"]
+bg_color = Color(0.3106171, 0.31061715, 0.31061694, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8hmjt"]
+bg_color = Color(0.11119679, 0.11119687, 0.11119684, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="end" type="Control" unique_id=12536187]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3d26k")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=317275580]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wjkmi")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1402603760]
+layout_mode = 2
+theme_override_constants/separation = 31
+alignment = 1
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer" unique_id=503687285]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_fonts/font = ExtResource("2_p7m4f")
+theme_override_font_sizes/font_size = 112
+text = "ПОЗДАРВЛЯЮ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="PanelContainer/VBoxContainer" unique_id=301728]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_p7m4f")
+theme_override_font_sizes/font_size = 40
+text = "Ты прошел игру. А теперь иди потрогай траву. 
+Но если ты можешь начать заного :)"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="resetBtn" type="Button" parent="PanelContainer/VBoxContainer" unique_id=2036421271]
+custom_minimum_size = Vector2(100, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_p7m4f")
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxFlat_bvfni")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_s4tl2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8hmjt")
+text = " Начать заного "
+alignment = 0
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/resetBtn" to="." method="_on_reset_btn_pressed"]

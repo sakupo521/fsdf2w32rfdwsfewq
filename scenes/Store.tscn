@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://ckix4vplmk2rc"]
+
+[ext_resource type="Script" uid="uid://ce0mf1ef3kbi6" path="res://scripts/store.gd" id="1_ayu48"]
+
+[node name="Store" type="Control" unique_id=230326226]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ayu48")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1645009616]
+clip_contents = false
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -210.0
+offset_right = 320.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(215, 0)
+offset_transform_enabled = true
+theme_override_constants/scrollbar_h_separation = 0
+
+[node name="GridContainer" type="GridContainer" parent="ScrollContainer" unique_id=2077841462]
+custom_minimum_size = Vector2(436, 111)
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10

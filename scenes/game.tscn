@@ -1,0 +1,405 @@
+[gd_scene format=3 uid="uid://cpkeb3vrpylwu"]
+
+[ext_resource type="Texture2D" uid="uid://dyhheo5kv05mh" path="res://assets/3.png" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://bxlu86gn1cpha" path="res://scripts/GameRoot.gd" id="1_yqjtg"]
+[ext_resource type="Script" uid="uid://bjtrvwtd0fvdc" path="res://scripts/animations.gd" id="2_iywne"]
+[ext_resource type="Texture2D" uid="uid://ddj1g5esdf7wi" path="res://assets/sunburst.png" id="2_p57ef"]
+[ext_resource type="Script" uid="uid://ddmdumcohunki" path="res://scripts/stats.gd" id="3_lnu2h"]
+[ext_resource type="Script" uid="uid://br2qx2c4abjyu" path="res://scripts/destroy.gd" id="3_u5sy4"]
+[ext_resource type="FontFile" uid="uid://c0737iyc5yc00" path="res://assets/PressStart2P-Regular.ttf" id="4_lbhrr"]
+[ext_resource type="Texture2D" uid="uid://bb0v77r1xwvkc" path="res://assets/ad.png" id="5_0tnpc"]
+[ext_resource type="PackedScene" uid="uid://ckix4vplmk2rc" path="res://scenes/Store.tscn" id="8_gee14"]
+[ext_resource type="Texture2D" uid="uid://x3rawk80pflq" path="res://assets/icons/settings.png" id="9_kvpfn"]
+[ext_resource type="Texture2D" uid="uid://dgccjqxmmj4wr" path="res://assets/icons/info.png" id="10_dinhu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wjkmi"]
+bg_color = Color(0.1440627, 0.14406255, 0.14406231, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xpbg"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.48570347, 0.48570353, 0.4857034, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xpfill"]
+bg_color = Color(0.18000486, 0.18000486, 0.18000486, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="Animation" id="Animation_u5sy4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Background:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_gee14"]
+resource_name = "spin_bg"
+length = 30.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Background:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 30),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.2831855]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0tnpc"]
+_data = {
+&"RESET": SubResource("Animation_u5sy4"),
+&"spin_bg": SubResource("Animation_gee14")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kvpfn"]
+bg_color = Color(0.18000469, 0.18000486, 0.18000537, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dinhu"]
+bg_color = Color(0.3106171, 0.31061715, 0.31061694, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kvuet"]
+bg_color = Color(0.11119679, 0.11119687, 0.11119684, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u6xsm"]
+bg_color = Color(0.08468992, 0.08468992, 0.08468992, 1)
+
+[node name="GameRoot" type="Control" unique_id=406996473]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yqjtg")
+
+[node name="Indicators" type="Control" parent="." unique_id=1560621655]
+top_level = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Templates" type="Label" parent="Indicators" unique_id=1857253963]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 53
+text = "+0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_u5sy4")
+
+[node name="DestroyTimer" type="Timer" parent="Indicators/Templates" unique_id=1018069482]
+wait_time = 0.05
+
+[node name="LeftPanel" type="Panel" parent="." unique_id=1593365875]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 1360.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wjkmi")
+
+[node name="Background" type="TextureRect" parent="LeftPanel" unique_id=350481781]
+modulate = Color(1, 1, 1, 0.49411765)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.1, 1.6200013)
+pivot_offset = Vector2(704, 540)
+texture = ExtResource("2_p57ef")
+expand_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="LeftPanel" unique_id=1512757151]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+script = ExtResource("2_iywne")
+
+[node name="Stats" type="VBoxContainer" parent="LeftPanel/MarginContainer" unique_id=919861734]
+layout_mode = 2
+script = ExtResource("3_lnu2h")
+
+[node name="Money" type="Label" parent="LeftPanel/MarginContainer/Stats" unique_id=2130759907]
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 82
+text = "0 Шляп"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="LeftPanel/MarginContainer/Stats" unique_id=305146305]
+layout_mode = 2
+alignment = 1
+
+[node name="perClick" type="Label" parent="LeftPanel/MarginContainer/Stats/HBoxContainer" unique_id=1316991471]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 35
+text = "1 ЗА КЛИК /"
+horizontal_alignment = 1
+
+[node name="perSec" type="Label" parent="LeftPanel/MarginContainer/Stats/HBoxContainer" unique_id=774753058]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 35
+text = " 0 В СЕКУНДУ"
+horizontal_alignment = 1
+
+[node name="LevelRow" type="HBoxContainer" parent="LeftPanel/MarginContainer/Stats" unique_id=330000001]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="LevelLabel" type="Label" parent="LeftPanel/MarginContainer/Stats/LevelRow" unique_id=330000002]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 22
+text = "УР. 1"
+vertical_alignment = 1
+
+[node name="XPBar" type="ProgressBar" parent="LeftPanel/MarginContainer/Stats/LevelRow" unique_id=330000003]
+custom_minimum_size = Vector2(280, 34)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_xpbg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_xpfill")
+max_value = 50.0
+show_percentage = false
+
+[node name="XPLabel" type="Label" parent="LeftPanel/MarginContainer/Stats/LevelRow/XPBar" unique_id=330000004]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 17
+text = "0/50"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkinLabel" type="Label" parent="LeftPanel/MarginContainer/Stats/LevelRow" unique_id=330000005]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 14
+text = "ДО НОВОГО СКИНА: 5 УР."
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="LeftPanel/MarginContainer" unique_id=1471492189]
+layout_mode = 2
+
+[node name="ClickBtn" type="TextureButton" parent="LeftPanel/MarginContainer/CenterContainer" unique_id=1688237288]
+custom_minimum_size = Vector2(512, 512)
+layout_mode = 2
+texture_normal = ExtResource("1_uwrxv")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="LeftPanel" unique_id=1362869625]
+libraries/ = SubResource("AnimationLibrary_0tnpc")
+autoplay = &"spin_bg"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="LeftPanel" unique_id=836056730]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -52.0
+offset_right = 230.0
+offset_bottom = 52.0
+grow_vertical = 2
+size_flags_vertical = 4
+
+[node name="xBtn" type="Button" parent="LeftPanel/VBoxContainer2" unique_id=1142877338]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_styles/normal = SubResource("StyleBoxFlat_kvpfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dinhu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kvuet")
+text = " x2 баланс    "
+alignment = 0
+
+[node name="TextureRect" type="TextureRect" parent="LeftPanel/VBoxContainer2/xBtn" unique_id=1113616033]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 0
+offset_left = 177.0
+offset_top = 1.0
+offset_right = 227.0
+offset_bottom = 50.0
+texture = ExtResource("5_0tnpc")
+expand_mode = 1
+
+[node name="xpBtn" type="Button" parent="LeftPanel/VBoxContainer2" unique_id=1492889862]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_styles/normal = SubResource("StyleBoxFlat_kvpfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dinhu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kvuet")
+text = " x2 опыт"
+alignment = 0
+
+[node name="TextureRect" type="TextureRect" parent="LeftPanel/VBoxContainer2/xpBtn" unique_id=660626184]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 0
+offset_left = 177.0
+offset_top = 1.0
+offset_right = 227.0
+offset_bottom = 49.0
+texture = ExtResource("5_0tnpc")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LeftPanel" unique_id=1748882112]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -122.0
+offset_right = 64.0
+grow_vertical = 0
+
+[node name="InfoBtn" type="TextureButton" parent="LeftPanel/VBoxContainer" unique_id=889565143]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("10_dinhu")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="SettingsBtn" type="TextureButton" parent="LeftPanel/VBoxContainer" unique_id=1190471845]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture_normal = ExtResource("9_kvpfn")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="RightPanel" type="Panel" parent="." unique_id=459980147]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -560.0
+offset_right = -24.975586
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(1.0423739, 1)
+theme_override_styles/panel = SubResource("StyleBoxFlat_u6xsm")
+
+[node name="Store" parent="RightPanel" unique_id=230326226 instance=ExtResource("8_gee14")]
+layout_mode = 1
+offset_left = -7.674862
+offset_right = -28.488342
+
+[node name="OfflinePopup" type="Label" parent="." unique_id=990000001]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -704.0
+offset_top = 216.0
+offset_right = 136.0
+offset_bottom = 366.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 30
+text = "Пока вас не было"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=135453202]
+
+[connection signal="click_indicator" from="." to="LeftPanel/MarginContainer" method="_on_game_click_indicator"]
+[connection signal="money_changed" from="." to="LeftPanel/MarginContainer/Stats" method="_on_game_money_changed"]
+[connection signal="timeout" from="Indicators/Templates/DestroyTimer" to="Indicators/Templates" method="_on_destroy_timer_timeout"]
+[connection signal="button_down" from="LeftPanel/MarginContainer/CenterContainer/ClickBtn" to="." method="_on_click_btn_button_down"]
+[connection signal="button_down" from="LeftPanel/MarginContainer/CenterContainer/ClickBtn" to="LeftPanel/MarginContainer" method="_on_click_btn_button_down"]
+[connection signal="button_up" from="LeftPanel/MarginContainer/CenterContainer/ClickBtn" to="LeftPanel/MarginContainer" method="_on_click_btn_button_up"]
+[connection signal="pressed" from="LeftPanel/VBoxContainer2/xBtn" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="LeftPanel/VBoxContainer2/xpBtn" to="." method="_on_xp_btn_pressed"]
+[connection signal="pressed" from="LeftPanel/VBoxContainer/InfoBtn" to="." method="_on_info_btn_pressed"]
+[connection signal="pressed" from="LeftPanel/VBoxContainer/SettingsBtn" to="." method="_on_settings_btn_pressed"]

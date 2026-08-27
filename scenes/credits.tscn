@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://bcmkcrn5vv41v"]
+
+[ext_resource type="Script" uid="uid://dr0k6fol17qob" path="res://scripts/credits.gd" id="1_0ctdu"]
+[ext_resource type="Texture2D" uid="uid://fav6qidlenee" path="res://assets/icons/exit.png" id="2_2fbfq"]
+[ext_resource type="FontFile" uid="uid://c0737iyc5yc00" path="res://assets/PressStart2P-Regular.ttf" id="3_8gwij"]
+[ext_resource type="Script" uid="uid://fkkmbw0cowti" path="res://scripts/textEffect.gd" id="4_2fbfq"]
+[ext_resource type="Script" uid="uid://ds88ydwawmfpo" path="res://scripts/textEffect2.gd" id="4_8gwij"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mah5v"]
+bg_color = Color(0.0885599, 0.08855992, 0.08855986, 1)
+
+[sub_resource type="RichTextEffect" id="RichTextEffect_mah5v"]
+script = ExtResource("4_8gwij")
+metadata/_custom_type_script = "uid://ds88ydwawmfpo"
+
+[sub_resource type="RichTextEffect" id="RichTextEffect_wjkmi"]
+script = ExtResource("4_2fbfq")
+metadata/_custom_type_script = "uid://fkkmbw0cowti"
+
+[node name="Control" type="Control" unique_id=1190309972]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0ctdu")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1170393892]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mah5v")
+
+[node name="TextureButton" type="TextureButton" parent="PanelContainer" unique_id=1915172087]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+texture_normal = ExtResource("2_2fbfq")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1022417872]
+layout_mode = 2
+size_flags_vertical = 4
+offset_transform_pivot = Vector2(960, 183)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/VBoxContainer" unique_id=23639610]
+layout_mode = 2
+theme_override_constants/line_separation = 14
+theme_override_fonts/normal_font = ExtResource("3_8gwij")
+theme_override_font_sizes/normal_font_size = 63
+bbcode_enabled = true
+text = "Музыка:
+[url=https://www.tiktok.com/@jaylonebeats][music]@jaylonebeats[/music][/url]"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+custom_effects = [SubResource("RichTextEffect_mah5v")]
+meta_underlined = false
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer" unique_id=449927634]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="PanelContainer/VBoxContainer" unique_id=729913051]
+layout_mode = 2
+theme_override_constants/line_separation = 14
+theme_override_fonts/normal_font = ExtResource("3_8gwij")
+theme_override_font_sizes/normal_font_size = 63
+bbcode_enabled = true
+text = "Всё остальное:
+[url=https://t.me/ubiycasmerty][wave freq=3 amp=30][gradient]@ubiycasmerty[/gradient][/wave][/url]"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+custom_effects = [SubResource("RichTextEffect_wjkmi")]
+meta_underlined = false
+
+[connection signal="pressed" from="PanelContainer/TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="meta_clicked" from="PanelContainer/VBoxContainer/RichTextLabel" to="." method="_on_rich_text_label_meta_clicked"]

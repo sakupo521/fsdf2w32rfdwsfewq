@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://ciqblqb7uhk11"]
+
+[ext_resource type="Script" uid="uid://cufjdtrqkoj00" path="res://scripts/store_items.gd" id="1_82knv"]
+[ext_resource type="Texture2D" uid="uid://dyhheo5kv05mh" path="res://assets/3.png" id="1_v34ff"]
+[ext_resource type="FontFile" uid="uid://c0737iyc5yc00" path="res://assets/PressStart2P-Regular.ttf" id="2_font"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_82knv"]
+bg_color = Color(0.23031491, 0.23031494, 0.23031494, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_drr75"]
+bg_color = Color(0.18000469, 0.18000486, 0.18000537, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a0qyw"]
+bg_color = Color(0.3106171, 0.31061715, 0.31061694, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_42sd8"]
+bg_color = Color(0.11119679, 0.11119687, 0.11119684, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="StoreItems" type="PanelContainer" unique_id=31243278]
+propagate_maximum_size = false
+offset_right = 456.0
+offset_bottom = 120.0
+pivot_offset = Vector2(250, 60)
+theme_override_styles/panel = SubResource("StyleBoxFlat_82knv")
+accessibility_region = true
+script = ExtResource("1_82knv")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2065607571]
+propagate_maximum_size = false
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer" unique_id=445516038]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 5
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/MarginContainer" unique_id=1147833966]
+custom_minimum_size = Vector2(80, 50)
+layout_mode = 2
+texture = ExtResource("1_v34ff")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer" unique_id=217100590]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/MarginContainer2" unique_id=1598121665]
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Heading1" type="Label" parent="HBoxContainer/MarginContainer2/VBoxContainer" unique_id=359555095]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+text = "Туфли13"
+autowrap_mode = 3
+
+[node name="Heading2" type="Label" parent="HBoxContainer/MarginContainer2/VBoxContainer" unique_id=42109737]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 12
+text = "100 Шляпввв"
+autowrap_mode = 2
+
+[node name="Buffer" type="Control" parent="HBoxContainer/MarginContainer2/VBoxContainer" unique_id=1567886398]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 20.0
+
+[node name="Button" type="Button" parent="HBoxContainer/MarginContainer2/VBoxContainer" unique_id=1513024446]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_styles/normal = SubResource("StyleBoxFlat_drr75")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_a0qyw")
+theme_override_styles/hover = SubResource("StyleBoxFlat_42sd8")
+text = "Купить"
+
+[node name="MarginContainer3" type="MarginContainer" parent="HBoxContainer" unique_id=1686226526]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Label" type="Label" parent="HBoxContainer/MarginContainer3" unique_id=1388928973]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+text = "0/10"
+
+[connection signal="pressed" from="HBoxContainer/MarginContainer2/VBoxContainer/Button" to="." method="_on_button_pressed"]

@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bn7duvga4fri0"]
+
+[ext_resource type="Script" uid="uid://b58dlr2jssiqw" path="res://scripts/main.gd" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://b5fyrv0quwm1l" path="res://scenes/shop.tscn" id="2_0wfyh"]
+
+[node name="Main" type="Node2D" unique_id=176986111]
+script = ExtResource("1_o5qli")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1114510455]
+
+[node name="shop" parent="CanvasLayer" unique_id=21048562 instance=ExtResource("2_0wfyh")]
+
+[node name="ClickBtn" type="Button" parent="CanvasLayer" unique_id=955278914]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -176.0
+offset_top = -68.0
+offset_right = 170.90332
+offset_bottom = 73.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 74
+text = "Кликать"
+
+[node name="money" type="Label" parent="CanvasLayer" unique_id=338035250]
+offset_right = 306.0
+offset_bottom = 107.0
+theme_override_font_sizes/font_size = 78
+text = "0"
+horizontal_alignment = 1
+
+[node name="IncomeLabel" type="Label" parent="CanvasLayer" unique_id=300207986]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = -244.0
+offset_right = 72.0
+offset_bottom = -214.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 21
+text = "Стоимость: 0"
+
+[node name="Timer" type="Timer" parent="CanvasLayer" unique_id=278829156]
+autostart = true
+
+[connection signal="pressed" from="CanvasLayer/ClickBtn" to="." method="_on_click_btn_pressed"]
+[connection signal="timeout" from="CanvasLayer/Timer" to="." method="_on_timer_timeout"]
