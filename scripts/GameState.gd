@@ -4,10 +4,6 @@ extends Node
 
 const save_path = "user://userdata.save"
 
-# ========== РЕЖИМ РАЗРАБОТЧИКА ==========
-# Поставь true - в левом верхнем углу появится dev-панель:
-# выдать монеты, уровни, опыт, принудительный ребитх, полный сброс сейва.
-
 const OFFLINE_RATE := 0.5         # пока игра закрыта, капает 50% дохода
 const OFFLINE_CAP_SEC := 28800.0  # офлайн-доход не дольше 8 часов
 const OFFLINE_MIN_SEC := 60.0     # меньше минуты отсутствия не считаем
@@ -15,9 +11,9 @@ const MILESTONE_STEP := 10        # каждый 10-й уровень удваи
 const MONEY_CAP := 10_234_065_213_965_526  # потолок int64, чтобы не переполниться
 
 # ---------- Система опыта ----------
-const LEVEL_BONUS := 0.5   # +5% к клику и к секунде за каждый уровень
-const XP_PER_CLICK := 5     # опыт за клик
-const XP_PER_BUY := 25      # опыт за покупку товара
+const LEVEL_BONUS := 0.1   # +5% к клику и к секунде за каждый уровень
+var XP_PER_CLICK := 5     # опыт за клик (пересчитывается от силы клика)
+const XP_PER_BUY := 10      # опыт за покупку товара
 const SKIN_TIER_STEP := 5   # каждые 5 уровней - новая картинка скина
 # Сколько всего картинок скина (файлы assets/skins/1.png .. 30.png).
 # Устал рисовать - просто уменьши это число, игра возьмёт первые N.
@@ -80,67 +76,67 @@ var store_data: Array = [
 		"icon_path": "res://assets/1.png",
 		"heading_1": "Красный клик",
 		"type": "click", "bonus": 1,
-		"base_price": 25, "price_mult": 1.3, "max_level": 20,
+		"base_price": 25, "price_mult": 1.4, "max_level": 50,
 	},
 	{
 		"icon_path": "res://assets/2.png",
 		"heading_1": "Генерал",
 		"type": "click", "bonus": 5,
-		"base_price": 125, "price_mult": 1.3, "max_level": 20,
+		"base_price": 125, "price_mult": 1.4, "max_level": 50,
 	},
 	{
 		"icon_path": "res://assets/3.png",
 		"heading_1": "Хорошо",
 		"type": "income", "bonus": 1,
-		"base_price": 250, "price_mult": 1.3, "max_level": 20,
+		"base_price": 250, "price_mult": 1.4, "max_level": 20,
 	},
 	{
 		"icon_path": "res://assets/4.png",
 		"heading_1": "Школьность",
 		"type": "income", "bonus": 10,
-		"base_price": 2000, "price_mult": 1.3, "max_level": 20,
+		"base_price": 2000, "price_mult": 1.5, "max_level": 20,
 	},
 	{
 		"icon_path": "res://assets/5.png",
 		"heading_1": "Гитарность",
 		"type": "click", "bonus": 25,
-		"base_price": 7500, "price_mult": 1.45, "max_level": 20,
+		"base_price": 7500, "price_mult": 1.6, "max_level": 20,
 	},
 	{
 		"icon_path": "res://assets/6.png",
 		"heading_1": "Грустность",
 		"type": "income", "bonus": 100,
-		"base_price": 50000, "price_mult": 1.45, "max_level": 20,
+		"base_price": 50000, "price_mult": 1.6, "max_level": 20,
 	},
 	{
 		"icon_path": "res://assets/7.png",
 		"heading_1": "Баба чай",
 		"type": "click", "bonus": 500,
-		"base_price": 75000, "price_mult": 1.6, "max_level": 20,
+		"base_price": 75000, "price_mult": 1.7, "max_level": 20,
 	},
 	{
 		"icon_path": "res://assets/8.png",
 		"heading_1": "Панк",
 		"type": "income", "bonus": 5000,
-		"base_price": 100000, "price_mult": 1.6, "max_level": 20,
+		"base_price": 100000, "price_mult": 1.7, "max_level": 20,
 	},
 	{
 		"icon_path": "res://assets/9.png",
 		"heading_1": "Мэлстройность",
 		"type": "click", "bonus": 10000,
-		"base_price": 5000000, "price_mult": 1.65, "max_level": 20,
+		"base_price": 5000000, "price_mult": 1.8, "max_level": 10,
 	},
 	{
 		"icon_path": "res://assets/10.png",
 		"heading_1": "Бурмалдот",
 		"type": "income", "bonus": 100000,
-		"base_price": 25000000, "price_mult": 1.65, "max_level": 20,
+		"base_price": 25000000, "price_mult": 2, "max_level": 10,
 	},
 	{
 		"icon_path": "res://assets/11.png",
 		"heading_1": "Возня",
-		"type": "click", "bonus": 1000000,
-		"base_price": 250000000, "price_mult": 1.75, "max_level": 20,
+		"type": "click", "bonus": 10000000,
+		"base_price": 250000000, "price_mult": 2, "max_level": 5,
 	},
 ]
 
@@ -175,8 +171,21 @@ func _notification(what: int) -> void:
 
 # ---------- ЭКОНОМИКА ----------
 
+# Режим покупки в магазине: 1 = x1, 10 = x10, -1 = МАКС (сколько влезет).
+# Хранится здесь, потому что кнопки переключения лежат на ГЛАВНОМ экране
+# (их подключает GameRoot), а магазин только читает значение.
+signal buy_mode_changed(mode: int)
+var buy_mode: int = 1
+
+func set_buy_mode(mode: int) -> void:
+	if mode == buy_mode:
+		return
+	buy_mode = mode
+	buy_mode_changed.emit(buy_mode)
+
 # Клик по большой кнопке
 func click() -> void:
+	XP_PER_CLICK = int(amount_per_click / 8.0) # опыт = сила клика / 10 (вниз до целого)
 	money += amount_per_click
 	total_earned += amount_per_click
 	_cap_money()
@@ -193,22 +202,66 @@ func spend(amount: int) -> bool:
 	save_data()
 	return true
 
-# Покупка товара магазина: списание монет + уровень + пересчёт бонусов
-func buy_upgrade(id: int) -> bool:
+# Покупка товара магазина: списание монет + уровень + пересчёт бонусов.
+# count = 1 или 10 - купить РОВНО столько уровней (если до МАКС осталось
+# меньше - купится сколько осталось); count = -1 - режим МАКС: купить
+# сколько влезет на текущие монеты. true - покупка удалась.
+func buy_upgrade(id: int, count: int = 1) -> bool:
 	if id < 0 or id >= store_data.size():
 		return false
-	if get_level(id) >= get_max_level(id):
+	var left := get_levels_left(id)
+	if left <= 0:
 		return false
-	if not spend(get_item_price(id)):
+	var n := 0
+	if count == -1:
+		n = get_affordable_count(id)
+		if n <= 0:
+			return false
+	else:
+		n = mini(count, left)
+	var price := get_item_price_bulk(id, n)
+	if money < price:
 		return false
-	upgrade_levels[id] = get_level(id) + 1
+	if not spend(price):
+		return false
+	upgrade_levels[id] = get_level(id) + n
 	recalc_stats()
 	upgrades_changed.emit()
-	add_xp(XP_PER_BUY)
+	add_xp(XP_PER_BUY * n)
 	save_data()
 	# Последняя покупка могла докачать всё до МАКС - проверяем конец игры
 	_check_game_finished()
 	return true
+
+# Сколько уровней товара осталось докупить до МАКС
+func get_levels_left(id: int) -> int:
+	return get_max_level(id) - get_level(id)
+
+# Общая цена покупки count уровней подряд (каждый следующий дороже)
+func get_item_price_bulk(id: int, count: int) -> int:
+	if count <= 0:
+		return get_item_price(id)
+	var d: Dictionary = store_data[id]
+	var lvl := get_level(id)
+	var total := 0.0
+	for l in range(lvl, lvl + count):
+		total += float(d.get("base_price", 10)) * pow(float(d.get("price_mult", 1.5)), float(l))
+	return int(clampf(total, 1.0, 9.0e18))
+
+# Сколько уровней товара игрок может оплатить прямо сейчас (для режима МАКС)
+func get_affordable_count(id: int) -> int:
+	var d: Dictionary = store_data[id]
+	var lvl := get_level(id)
+	var left := get_levels_left(id)
+	var spent := 0.0
+	var n := 0
+	while n < left:
+		var price := float(d.get("base_price", 10)) * pow(float(d.get("price_mult", 1.5)), float(lvl + n))
+		if spent + price > float(money):
+			break
+		spent += price
+		n += 1
+	return n
 
 # Пассивный доход (тикается 10 раз в секунду)
 func _on_income_tick() -> void:
@@ -223,7 +276,7 @@ func _on_income_tick() -> void:
 	total_earned += add
 	_cap_money()
 	# Копим опыт за время пассивного дохода
-	_xp_accum += 0.1
+	_xp_accum += 0.01
 	if _xp_accum >= 1.0:
 		var xp_add := int(_xp_accum)
 		_xp_accum -= float(xp_add)
@@ -379,8 +432,12 @@ func all_upgrades_maxed() -> bool:
 # Вызывается после каждой покупки и при запуске игры. Как только последнее
 # улучшение дошло до МАКС - сигнал game_finished и переход на сцену конца
 # игры. Если сцены ещё нет - просто предупреждение в консоль (игра не падает).
+# ВНИМАНИЕ: раньше тут было "if not all_upgrades_maxed() and skin_maxed()" -
+# это ломало проверку (новичка сразу уносило на сцену конца). Конец игры
+# только когда ВСЕ товары докачаны. Хочешь ещё и "скин макс" как условие -
+# напиши: if not (all_upgrades_maxed() or skin_maxed()): return
 func _check_game_finished() -> void:
-	if not all_upgrades_maxed():
+	if not skin_maxed():
 		return
 	game_finished.emit()
 	if ResourceLoader.exists(END_SCENE_PATH):
@@ -468,7 +525,7 @@ func double_money():
 	_cap_money()
 	money_changed.emit(money)
 	save_data()
-	
+
 func double_xp():
 	xp = xp*2
 

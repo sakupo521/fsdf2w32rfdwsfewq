@@ -23,7 +23,7 @@ func _ready() -> void:
 	YandexSDK.show_interstitial_ad()
 	
 	YandexSDK.connect("interstitial_ad", fs_ad_res)
-	YandexSDK.connect("rewarded_ad", rew_ad_res_money)
+	YandexSDK.connect("rewarded_ad", rew_ad_res)
 	
 	GameState.money_changed.connect(_on_game_money_changed)
 	GameState.click_indicator.connect(_on_game_click_indicator)
@@ -147,7 +147,7 @@ func fs_ad_res(result:String) -> void:
 	elif result == "closed" or result == "error":
 		is_ad_open = false
 
-func rew_ad_res_money(result:String) -> void:
+func rew_ad_res(result:String) -> void:
 	if result == "opened":
 		AudioServer.set_bus_mute(0, true)
 		is_ad_open = true
